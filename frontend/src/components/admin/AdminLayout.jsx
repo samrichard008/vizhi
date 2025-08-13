@@ -28,7 +28,7 @@ const AdminLayout = ({ children }) => {
     { name: 'மீடியா', href: '/admin/media', icon: Image },
     { name: 'பக்கங்கள்', href: '/admin/pages', icon: FileText },
     { name: 'மெனு', href: '/admin/menus', icon: MenuIcon },
-    { name: 'விளம்பரங்கள்', href: '/admin/ads', icon: Ad },
+    { name: 'விளம்பரங்கள்', href: '/admin/ads', icon: TrendingUp },
     { name: 'இணைப்புகள்', href: '/admin/links', icon: LinkIcon },
     { name: 'அமைப்புகள்', href: '/admin/settings', icon: Settings },
   ];
