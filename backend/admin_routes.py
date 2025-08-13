@@ -266,7 +266,7 @@ async def get_dashboard_stats(
     total_categories = await db.categories.count_documents({})
     total_media = await db.media.count_documents({})
     
-    recent_posts_cursor = db.posts.find().sort("created_at", -1).limit(5)
+    recent_posts_cursor = db.posts.find({}, {"_id": 0}).sort("created_at", -1).limit(5)
     recent_posts = await recent_posts_cursor.to_list(5)
     
     return DashboardStats(
