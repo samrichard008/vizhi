@@ -7,9 +7,9 @@ import uuid
 import shutil
 from pathlib import Path
 
-from .models import *
-from .auth import get_current_admin, authenticate_admin, create_access_token
-from .database import get_database
+from models import *
+from auth import get_current_admin, authenticate_admin, create_access_token
+from database import get_database
 
 router = APIRouter(prefix="/api")
 
