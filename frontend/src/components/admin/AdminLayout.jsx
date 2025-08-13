@@ -12,7 +12,6 @@ import {
   Users,
   TrendingUp,
   Link as LinkIcon,
-  Ad,
   LogOut,
   X
 } from 'lucide-react';
