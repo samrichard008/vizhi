@@ -62,19 +62,19 @@ async def get_public_posts(limit: int = 10, category: str = None):
     if category:
         query["category_id"] = category
     
-    posts = await db.posts.find(query).sort("published_at", -1).limit(limit).to_list(limit)
+    posts = await db.posts.find(query, {"_id": 0}).sort("published_at", -1).limit(limit).to_list(limit)
     return posts
 
 @api_router.get("/public/categories")
 async def get_public_categories():
     """Get categories for public frontend."""
-    categories = await db.categories.find().sort("order", 1).to_list(100)
+    categories = await db.categories.find({}, {"_id": 0}).sort("order", 1).to_list(100)
     return categories
 
 @api_router.get("/public/featured")
 async def get_featured_posts():
     """Get featured posts for homepage."""
-    posts = await db.posts.find({"status": "published", "is_featured": True}).sort("published_at", -1).limit(3).to_list(3)
+    posts = await db.posts.find({"status": "published", "is_featured": True}, {"_id": 0}).sort("published_at", -1).limit(3).to_list(3)
     return posts
 
 # Include the routers in the main app
